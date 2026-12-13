@@ -9,7 +9,8 @@
  * no quote is ever served from yesterday. The cache name carries the build
  * id; an activate wipes every other build's cache.
  */
-const VERSION = 'b20261112.020237'
+const VERSION = 'b20261213.195150'
+const fastPrivateShell = '0' === '1'
 const CACHE = `ttw-${VERSION}`
 const SHELL = ['./', './manifest.webmanifest?v=2', './favicon.svg', './favicon-64.png', './apple-touch-icon.png?v=2', './icon-192.png?v=2', './icon-512.png?v=2']
 
@@ -41,10 +42,31 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return
   const url = new URL(req.url)
   if (url.origin !== self.location.origin) return                 // data + fonts: network, untouched
+  if (url.pathname.startsWith('/market/') || req.cache === 'no-store') return
   if (url.pathname.includes('/assets/')) {
     event.respondWith(cacheFirst(req))
   } else if (isNavigation(req)) {
-    event.respondWith(networkFirst(req))
+    const shellPath = new URL('./', self.registration.scope).pathname
+    if (fastPrivateShell && req.mode === 'navigate' && url.pathname === shellPath && !url.search) {
+      // A weak connection can hang a navigation indefinitely before any JS
+      // runs. Preserve network-first updates, but let a returning user open
+      // the previously cached shell while revalidation continues.
+      const cache = caches.open(CACHE)
+      const network = fetch(req).then(async response => {
+        if (response.ok) await cache.then(c=>c.put('./',response.clone())).catch(()=>{})
+        return response
+      })
+      event.waitUntil(network.then(() => {}, () => {}))
+      event.respondWith((async () => {
+        const saved = await cache.then(c=>c.match('./')).catch(()=>null)
+        if (!saved) return network
+        let timer
+        try {
+          return await Promise.race([network.catch(() => saved),
+            new Promise(resolve => { timer = setTimeout(() => resolve(saved), 400) })])
+        } finally { clearTimeout(timer) }
+      })())
+    } else event.respondWith(networkFirst(req))
   } else {
     event.respondWith(staleWhileRevalidate(req))
   }

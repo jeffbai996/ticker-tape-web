@@ -17,56 +17,72 @@
   <link rel="manifest" href="/ticker-tape-web/manifest.webmanifest?v=2" />
   <meta name="theme-color" content="#050609" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <!-- Google Fonts load without blocking render: the page paints in the
        fallback stack and swaps. (A preload of the self-hosted UI face was
        measured and rejected 2026-08-22 — on a 1.6 Mbps phone link it
        competed with the bundle and pushed first paint out by ~0.5s.) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <script>(function(){try{var z=parseInt(localStorage.getItem('ttw_zoom')||'100',10);if([25,33,50,67,75,80,90,100,110,125,150,175,200,250,300].indexOf(z)!==-1&&z!==100){document.documentElement.style.setProperty('--ttw-zoom',String(z/100));}}catch(e){}})()</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:wght@300..700&family=Geist+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300..700&family=Plus+Jakarta+Sans:wght@400;500;550;600;700&family=Source+Code+Pro:wght@300..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;550;600;700&display=swap" rel="stylesheet" /></noscript>
+  <script>(function(){try{var r=document.documentElement,z=parseInt(localStorage.getItem('ttw_zoom')||'100',10),s=[25,33,50,67,75,80,90,100,110,125,150,175,200,250,300].indexOf(z)!==-1?z/100:1;if(s!==1){r.style.setProperty('--ttw-zoom',String(s));}r.toggleAttribute('data-zoomed-out',s<1);var w=(window.innerWidth||1200)/s,b=[360,576,640,641,701,768,960,1024,1160,1280,1360,1536,1800];for(var i=0;i<b.length;i++){var a='data-min-'+b[i];if(w>=b[i])r.setAttribute(a,'');else r.removeAttribute(a);}}catch(e){}})()</script>
   <!-- WebKit builds disagree on which text-size-adjust value lets glyphs follow CSS
        zoom (IN-0188): iPadOS 27.2 keeps the zoom only under none, other builds only
        under auto. Measure a nested zoom:2 probe before first paint and move the root
        to none only where auto drops the zoom. -->
   <script>(function(){try{var r=document.documentElement;var follows=function(){var h=document.createElement('div');h.style.cssText='position:absolute;visibility:hidden;left:0;top:0;white-space:nowrap;font:20px/1 sans-serif';var a=document.createElement('span');a.textContent='MMMMMMMMMM';var b=document.createElement('div');b.style.zoom='2';b.appendChild(a.cloneNode(true));h.appendChild(a);h.appendChild(b);r.appendChild(h);var k=b.firstChild.offsetWidth/a.offsetWidth;h.remove();return Math.abs(k-1)<0.1;};if(follows())return;r.style.webkitTextSizeAdjust='none';r.style.textSizeAdjust='none';if(!follows()){r.style.webkitTextSizeAdjust='';r.style.textSizeAdjust='';}}catch(e){}})()</script>
-  <script type="module" crossorigin src="/ticker-tape-web/assets/index-jaRvll3U.js"></script>
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/jsxRuntime.module-DO3bKZOt.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/preload-helper-DkQvz4HN.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/lightweight-charts.production-CFpNxOU6.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/preferences-j0wL3Z9p.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/feed-DiwMjT77.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/dashboardRows-7BdSLouh.js">
+  <script>(function(){try{var c=window.Capacitor;if(!(c&&c.isNativePlatform&&c.isNativePlatform())&&((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true)){document.documentElement.dataset.standaloneApp='true';}}catch(e){}})()</script>
+  <script type="module" crossorigin src="/ticker-tape-web/assets/index-Bnr1lPjO.js"></script>
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/preact.module-CqhhDMNZ.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/hooks.module-BQhJMuZ0.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/publicDemo-CtBT4saX.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/watchlist-lJZLEYv2.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/route-BvCEBjxw.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/keys-CrIu7biD.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/i18n-BdjNeDXJ.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/zhNames-BTnjVQVF.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/hooks-C_-VpkTW.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/format-DqRCe3Am.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/Fig-BCIeaO90.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/SessionMark-B80M19Rm.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/railResize-DRqRj2jP.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/widgets-BCQScAn6.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/RailPanel-C9S0bRw4.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/wirechat-CuShpn-D.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/symbolSearch-DD0DoRml.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/usergroups-CMN9Z6Ag.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/LazyChartMount-BmDXhsCY.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/alerts-Cqw_fLlw.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/preferences-j0wL3Z9p.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/i18n-BRZp1WZL.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/rolldown-runtime-DK3Fl9T5.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/extendedFill-9iud9B0s.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/preload-helper-BFTtlbpa.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/feed-BMSNeuNF.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/history-c5cNelSE.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/fx-tJoGnoLS.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/hooks-C7dx6CoY.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/format-OkrNeYPu.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/jsxRuntime.module-X1SQ-dKQ.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/SessionMark-DqvBoXxu.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/venueCodes-CLHEyjmV.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/railResize-CZbhUFGQ.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/widgets-CKEyEN1y.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/RailPanel-sMkWjTQO.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/pulse-PIhFB9ac.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/catalysts-B6PBV1-2.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/marketCountry-42pYGwtx.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/dashboardRows-Dlm42o6u.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/symbolSearch-CD6oprBn.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/usergroups-Cmq5JokI.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/Marquee-BFew2fit.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/dashboardLanding-CoW2Ki0L.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/Loading-w1e5etyh.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/Spark-CyQ8Y58e.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/chatHandoff-Cm3xqnZu.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/AskAI-BWbeTu2r.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/earningsTone-BLfQy7xL.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/useClassifications-Dqo8RmEt.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/Spark-DsTUD8Bo.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/Marquee-DTf97yGW.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/dashboard-C4y4ysCZ.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/screenDefs-Dqhbfaul.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/chatClient-CFMudIEk.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/wireChatAvailable-CYXawL_u.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/AskAI-DNr7QchF.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/earningsTone-DH9ET6Zz.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/chartview-DgvO0PoY.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/pageZoom-DiCjSTvC.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/fundamentals-Q90CYHk6.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/useClassifications-DvKtKCpW.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/markets-CSbfbBTC.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/useEarningsDays-BbKkaZpk.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/StatusPill-CWN8A5w0.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/dashboard-Dl3vSBEv.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/complete-CvnBmzrF.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/screenDefs-BYBGFU76.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/journal-BWmgpyt8.js">
   <link rel="stylesheet" crossorigin href="/ticker-tape-web/assets/RailPanel-DeMLhpqb.css">
-  <link rel="stylesheet" crossorigin href="/ticker-tape-web/assets/dashboard-C4AxnQIg.css">
-  <link rel="stylesheet" crossorigin href="/ticker-tape-web/assets/index-Di7fLxLJ.css">
+  <link rel="stylesheet" crossorigin href="/ticker-tape-web/assets/dashboard-D5c3nSGX.css">
+  <link rel="stylesheet" crossorigin href="/ticker-tape-web/assets/index-CUi7XIuk.css">
 </head>
 <body>
   <div id="pwa-statusbar-surface" aria-hidden="true"></div>
