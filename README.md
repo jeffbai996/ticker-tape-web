@@ -1,13 +1,13 @@
 # ticker-tape-web
 
-A keyboard-first market terminal for the browser: live quotes, charts, options, a newswire and portfolio analytics, driven from a command line at the bottom of the screen.
+A keyboard-first market terminal for the browser: live quotes, charts, options, a newswire, a Bloomberg-style function directory and portfolio analytics, driven from a command line at the bottom of the screen.
 
 [![Live demo](https://img.shields.io/badge/live_demo-open-9a6700?style=flat-square&logo=githubpages&logoColor=white)](https://jeffbai996.github.io/ticker-tape-web/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-Preact-9a6700?style=flat-square&logo=javascript&logoColor=white)](src/)
 
 ![The dashboard: an index strip, a watchlist of large caps with day and 52-week ranges, and pulse and earnings panels](docs/images/hero.jpeg)
 
-The browser holds the live state. A Cloudflare Worker, which is not in this repository, handles Yahoo's cookie and crumb authentication, caches the one-year daily chart at the edge for five minutes, and extracts article text from public English and Chinese publishers under a rate quota. The [live demo](https://jeffbai996.github.io/ticker-tape-web/) uses live prices. Its portfolio, wire and AI chat pages are demos, and AI generation is switched off.
+The browser holds the live state. A Cloudflare Worker, which is not in this repository, handles Yahoo's cookie and crumb authentication, caches the one-year daily chart at the edge for five minutes, and extracts article text from public English and Chinese publishers under a rate quota. The [live demo](https://jeffbai996.github.io/ticker-tape-web/) uses live prices. Its portfolio, tools, wire and AI chat pages are demos, and AI generation is switched off.
 
 ## Screens
 
@@ -20,6 +20,11 @@ The browser holds the live state. A Cloudflare Worker, which is not in this repo
 | :---: | :---: |
 | ![Demo portfolio](docs/images/portfolio.png) | ![Newswire](docs/images/wire.png) |
 | A synthetic book on live prices: day and unrealized P&L, contribution, concentration and venue splits. Other views cover stress tests, position sizing, carry, what-if trades and backtests of a ledger in more than one currency. | Headlines with filters for earnings, filings, Fed and macro prints, a count by source quality and the most mentioned symbols. The demo's headlines are invented. |
+
+| Tools (demo) | Desk layout (demo) |
+| :---: | :---: |
+| ![Tools function directory demo](docs/images/tools.png) | ![Multi-pane desk preview](docs/images/tools-desk.png) |
+| A numbered Bloomberg-style function directory with desk filters, mnemonic search (`HP`, `GF`, `YC`, `CORR`, `DESK`), and a security selector. The public demo shows the directory and five interactive sample screens on illustrative data. | Multi-pane layouts following one security (`CHART`, `GF`, `OPT`, `STAT`) beside a docked read-only `ASK` preview. Live feeds, filed-statement graphs, earnings risk, data-integrity checks and standing watches run on the private build. |
 
 ## The command line
 
@@ -52,7 +57,7 @@ flowchart LR
 
 ## The rest of the app
 
-The full application also has an AI chat and research workspace, an English and Chinese interface, an iOS wrapper built with Capacitor, and a build for Samsung TVs. Tizen 6.5 sets render with Chromium 85. So the TV build lowers the JavaScript and the stylesheet, and it refuses to build if a rule is left that the TV would silently drop.
+The full application also has a 96-function Tools workbench (linked multi-pane desks, filed fundamental graphs, yield curves, correlation matrices, data-integrity checks, standing watches, and a side-by-side AI `ASK` dock), an AI chat and research workspace, an English and Chinese interface, an iOS wrapper built with Capacitor, and a build for Samsung TVs. Tizen 6.5 sets render with Chromium 85. So the TV build lowers the JavaScript and the stylesheet, and it refuses to build if a rule is left that the TV would silently drop.
 
 ## Parts worth reading
 
