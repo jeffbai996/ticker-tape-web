@@ -9,7 +9,7 @@
  * no quote is ever served from yesterday. The cache name carries the build
  * id; an activate wipes every other build's cache.
  */
-const VERSION = 'b20261213.195150'
+const VERSION = 'b20261213.210529'
 const fastPrivateShell = '0' === '1'
 const CACHE = `ttw-${VERSION}`
 const SHELL = ['./', './manifest.webmanifest?v=2', './favicon.svg', './favicon-64.png', './apple-touch-icon.png?v=2', './icon-192.png?v=2', './icon-512.png?v=2']
