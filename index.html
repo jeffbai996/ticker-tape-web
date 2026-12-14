@@ -6,17 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>ticker-tape</title>
   <meta name="description" content="A public market dashboard: quotes, technicals, screening, and a demo portfolio. No account data, no tracking." />
-  <!-- 64px PNG first: Chrome prefers a raster it doesn't have to scale.
-       apple-touch-icon.png must stay opaque: iOS fills transparent pixels with white. -->
+  <!-- 64px PNG first: Chrome prefers a raster it doesn't have to scale. -->
   <!-- Root-absolute, NOT /ticker-tape-web/-prefixed: vite rewrites these with
        the build's base, so the Pages build still gets /ticker-tape-web/ while
-       the tailnet build (--base=/) stops 404ing its own favicon + manifest. -->
+       the tailnet build (--base=/) stops 404ing its own favicon. -->
   <link rel="icon" type="image/png" sizes="64x64" href="/ticker-tape-web/favicon-64.png" />
   <link rel="icon" type="image/svg+xml" href="/ticker-tape-web/favicon.svg" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/ticker-tape-web/apple-touch-icon.png?v=2" />
-  <link rel="manifest" href="/ticker-tape-web/manifest.webmanifest?v=2" />
-  <meta name="theme-color" content="#050609" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
   <!-- Google Fonts load without blocking render: the page paints in the
        fallback stack and swaps. (A preload of the self-hosted UI face was
        measured and rejected 2026-08-22 — on a 1.6 Mbps phone link it
@@ -31,8 +26,7 @@
        under auto. Measure a nested zoom:2 probe before first paint and move the root
        to none only where auto drops the zoom. -->
   <script>(function(){try{var r=document.documentElement;var follows=function(){var h=document.createElement('div');h.style.cssText='position:absolute;visibility:hidden;left:0;top:0;white-space:nowrap;font:20px/1 sans-serif';var a=document.createElement('span');a.textContent='MMMMMMMMMM';var b=document.createElement('div');b.style.zoom='2';b.appendChild(a.cloneNode(true));h.appendChild(a);h.appendChild(b);r.appendChild(h);var k=b.firstChild.offsetWidth/a.offsetWidth;h.remove();return Math.abs(k-1)<0.1;};if(follows())return;r.style.webkitTextSizeAdjust='none';r.style.textSizeAdjust='none';if(!follows()){r.style.webkitTextSizeAdjust='';r.style.textSizeAdjust='';}}catch(e){}})()</script>
-  <script>(function(){try{var c=window.Capacitor;if(!(c&&c.isNativePlatform&&c.isNativePlatform())&&((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true)){document.documentElement.dataset.standaloneApp='true';}}catch(e){}})()</script>
-  <script type="module" crossorigin src="/ticker-tape-web/assets/index-xD6iiQzr.js"></script>
+  <script type="module" crossorigin src="/ticker-tape-web/assets/index-C0rxS7mT.js"></script>
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/preact.module-CqhhDMNZ.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/hooks.module-BQhJMuZ0.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/publicDemo-CtBT4saX.js">
@@ -85,7 +79,6 @@
   <link rel="stylesheet" crossorigin href="/ticker-tape-web/assets/index-CUi7XIuk.css">
 </head>
 <body>
-  <div id="pwa-statusbar-surface" aria-hidden="true"></div>
   <div id="app"></div>
 </body>
 </html>
