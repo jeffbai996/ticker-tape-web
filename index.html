@@ -1,48 +1,87 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; connect-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ticker Tape · Terminal preview</title>
-<link rel="icon" href="favicon.svg">
-<link rel="stylesheet" href="preview.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="UTF-8" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ticker-tape</title>
+  <meta name="description" content="A public market dashboard: quotes, technicals, screening, and a demo portfolio. No account data, no tracking." />
+  <!-- 64px PNG first: Chrome prefers a raster it doesn't have to scale. -->
+  <!-- Root-absolute, NOT /ticker-tape-web/-prefixed: vite rewrites these with
+       the build's base, so the Pages build still gets /ticker-tape-web/ while
+       the tailnet build (--base=/) stops 404ing its own favicon. -->
+  <link rel="icon" type="image/png" sizes="64x64" href="/ticker-tape-web/favicon-64.png" />
+  <link rel="icon" type="image/svg+xml" href="/ticker-tape-web/favicon.svg" />
+  <!-- Google Fonts load without blocking render: the page paints in the
+       fallback stack and swaps. (A preload of the self-hosted UI face was
+       measured and rejected 2026-08-22 — on a 1.6 Mbps phone link it
+       competed with the bundle and pushed first paint out by ~0.5s.) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:wght@300..700&family=DM+Sans:wght@700&family=Geist+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300..700&family=Plus+Jakarta+Sans:wght@400;500;550;600;700&family=Source+Code+Pro:wght@300..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;550;600;700&display=swap" rel="stylesheet" /></noscript>
+  <script>(function(){try{var r=document.documentElement,z=parseInt(localStorage.getItem('ttw_zoom')||'100',10),s=[25,33,50,67,75,80,90,100,110,125,150,175,200,250,300].indexOf(z)!==-1?z/100:1;if(s!==1){r.style.setProperty('--ttw-zoom',String(s));}r.toggleAttribute('data-zoomed-out',s<1);var w=(window.innerWidth||1200)/s,b=[360,576,640,641,701,768,960,1024,1160,1280,1360,1536,1800];for(var i=0;i<b.length;i++){var a='data-min-'+b[i];if(w>=b[i])r.setAttribute(a,'');else r.removeAttribute(a);}}catch(e){}})()</script>
+  <!-- WebKit builds disagree on which text-size-adjust value lets glyphs follow CSS
+       zoom (IN-0188): iPadOS 27.2 keeps the zoom only under none, other builds only
+       under auto. Measure a nested zoom:2 probe before first paint and move the root
+       to none only where auto drops the zoom. -->
+  <script>(function(){try{var r=document.documentElement;var follows=function(){var h=document.createElement('div');h.style.cssText='position:absolute;visibility:hidden;left:0;top:0;white-space:nowrap;font:20px/1 sans-serif';var a=document.createElement('span');a.textContent='MMMMMMMMMM';var b=document.createElement('div');b.style.zoom='2';b.appendChild(a.cloneNode(true));h.appendChild(a);h.appendChild(b);r.appendChild(h);var k=b.firstChild.offsetWidth/a.offsetWidth;h.remove();return Math.abs(k-1)<0.1;};if(follows())return;r.style.webkitTextSizeAdjust='none';r.style.textSizeAdjust='none';if(!follows()){r.style.webkitTextSizeAdjust='';r.style.textSizeAdjust='';}}catch(e){}})()</script>
+  <script type="module" crossorigin src="/ticker-tape-web/assets/index-WkUDcew2.js"></script>
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/demoMarket-Dq_yR_Rg.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/preact.module-CqhhDMNZ.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/hooks.module-BQhJMuZ0.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/i18n-DBbAYs8j.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/publicDemo-eRO5Fuu7.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/watchlist-B0iaifL1.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/route-__R__lKz.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/alerts-BSOxYBpC.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/rolldown-runtime-DK3Fl9T5.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/extendedFill-CU1awy6n.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/preload-helper-BFTtlbpa.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/feed-Rh425Fpx.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/history-C3o4pyTc.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/fx-tJoGnoLS.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/hooks-CF1kd4o3.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/format-OkrNeYPu.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/jsxRuntime.module-X1SQ-dKQ.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/SessionMark-DlqArZ_3.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/venueCodes-Doe4jpJr.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/Sym-B-_PJx75.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/railResize-CZbhUFGQ.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/widgets-CwKKCxao.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/RailPanel-C21KaNJe.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/pulse-PIhFB9ac.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/catalysts-MEh0zVLo.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/marketCountry-42pYGwtx.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/dashboardRows-Dzgl82LN.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/symbolSearch-Cjk6Fe6f.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/usergroups-CLAPX9pB.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/Marquee-BFew2fit.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/dashboardLanding-C10oKt5Q.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/Spark-CyQ8Y58e.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/chatHandoff-Cm3xqnZu.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/wireChatAvailable-DW0V8NtU.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/AskAI-BxVbwdmY.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/earningsTone-DH9ET6Zz.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/chartview-D3JSQ_A3.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/pageZoom-DiCjSTvC.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/fundamentals-AhHVGx34.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/useClassifications-C8YKzXbo.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/markets-CSbfbBTC.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/useEarningsDays-CODdPt_a.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/asiaData-DWTupwZO.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/StatusPill-CWN8A5w0.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/dashboard-BZs1oMW2.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/keys-CrIu7biD.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/complete-CzjgWX88.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/screenDefs-DQztHjDy.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/journal-DXpTWW5r.js">
+  <link rel="stylesheet" crossorigin href="/ticker-tape-web/assets/RailPanel-DeMLhpqb.css">
+  <link rel="stylesheet" crossorigin href="/ticker-tape-web/assets/dashboard-D5c3nSGX.css">
+  <link rel="stylesheet" crossorigin href="/ticker-tape-web/assets/index-DjP0Gm0j.css">
 </head>
 <body>
-<header><h1><img src="ticker-tape-mark.svg" alt="" width="38" height="38">Ticker Tape</h1>
-<a href="https://github.com/jeffbai996/ticker-tape-web">GitHub ↗</a></header>
-<main>
-<p><strong>Terminal preview</strong> · Screenshots only. Prices are historical or illustrative.</p>
-<section aria-label="Terminal screenshots">
-<input type="radio" name="view" id="v0" checked>
-<label for="v0">Dashboard</label>
-<figure><a href="images/hero.jpeg" aria-label="Open Dashboard at full resolution"><img src="images/hero.jpeg" alt="Index levels, watchlists, trading ranges and earnings on one screen."></a>
-<figcaption>Index levels, watchlists, trading ranges and earnings on one screen. <a href="images/hero.jpeg">Full resolution ↗</a></figcaption></figure>
-<input type="radio" name="view" id="v1" >
-<label for="v1">Research</label>
-<figure><a href="images/research.png" aria-label="Open Research at full resolution"><img src="images/research.png" alt="Apple’s price chart, fundamentals and company research."></a>
-<figcaption>Apple’s price chart, fundamentals and company research. <a href="images/research.png">Full resolution ↗</a></figcaption></figure>
-<input type="radio" name="view" id="v2" >
-<label for="v2">Markets</label>
-<figure><a href="images/markets.png" aria-label="Open Markets at full resolution"><img src="images/markets.png" alt="A cross-market view of major indexes and asset classes."></a>
-<figcaption>A cross-market view of major indexes and asset classes. <a href="images/markets.png">Full resolution ↗</a></figcaption></figure>
-<input type="radio" name="view" id="v3" >
-<label for="v3">Portfolio</label>
-<figure><a href="images/portfolio.png" aria-label="Open Portfolio at full resolution"><img src="images/portfolio.png" alt="A sample portfolio with position weights and daily returns."></a>
-<figcaption>A sample portfolio with position weights and daily returns. <a href="images/portfolio.png">Full resolution ↗</a></figcaption></figure>
-<input type="radio" name="view" id="v4" >
-<label for="v4">Wire</label>
-<figure><a href="images/wire.png" aria-label="Open Wire at full resolution"><img src="images/wire.png" alt="Illustrative headlines grouped by source and topic."></a>
-<figcaption>Illustrative headlines grouped by source and topic. <a href="images/wire.png">Full resolution ↗</a></figcaption></figure>
-<input type="radio" name="view" id="v5" >
-<label for="v5">Tools</label>
-<figure><a href="images/tools.png" aria-label="Open Tools at full resolution"><img src="images/tools.png" alt="The function directory, organized by trading desk."></a>
-<figcaption>The function directory, organized by trading desk. <a href="images/tools.png">Full resolution ↗</a></figcaption></figure>
-<input type="radio" name="view" id="v6" >
-<label for="v6">Desk</label>
-<figure><a href="images/tools-desk.png" aria-label="Open Desk at full resolution"><img src="images/tools-desk.png" alt="Charts, financials and options for one security side by side."></a>
-<figcaption>Charts, financials and options for one security side by side. <a href="images/tools-desk.png">Full resolution ↗</a></figcaption></figure>
-</section>
-</main>
+  <div id="app"></div>
 </body>
 </html>

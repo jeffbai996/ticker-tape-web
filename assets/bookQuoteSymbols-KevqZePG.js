@@ -1,0 +1,1 @@
+var e=``.split(/\s+/).filter(Boolean),t=new Map(e.map(e=>[e+`.NE`,e+`.TO`])),n=e=>t.get(e)??e;function r(e,t){let r={};for(let i of e){let e=n(i),a=t[e];a&&(e===i||a.quote?.symbol===e&&a.quote.currency===`CAD`)&&(r[i]=a)}return r}export{n,r as t};

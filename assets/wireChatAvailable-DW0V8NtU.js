@@ -1,0 +1,1 @@
+import{ht as e}from"./feed-Rh425Fpx.js";function t(){return!!e()}export{t};
