@@ -1,0 +1,1 @@
+import{vt as e}from"./feed-DE-UkQAK.js";function t(){return!!e()}export{t};

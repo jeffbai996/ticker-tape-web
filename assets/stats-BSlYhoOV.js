@@ -1,0 +1,1 @@
+function e(e,t){let n=Math.min(e?.length??0,t?.length??0);if(n<2)return null;let r=e.slice(-n),i=t.slice(-n),a=r.reduce((e,t)=>e+t,0)/n,o=i.reduce((e,t)=>e+t,0)/n,s=0,c=0,l=0;for(let e=0;e<n;e++)s+=(r[e]-a)*(i[e]-o),c+=(r[e]-a)**2,l+=(i[e]-o)**2;return c===0||l===0?null:s/Math.sqrt(c*l)}export{e as t};
