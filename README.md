@@ -2,12 +2,14 @@
 
 A keyboard-first market terminal for the browser: live quotes, charts, options, a newswire, a Bloomberg-style function directory and portfolio analytics, driven from a command line at the bottom of the screen.
 
-[![Live demo](https://img.shields.io/badge/live_demo-open-9a6700?style=flat-square&logo=githubpages&logoColor=white)](https://jeffbai996.github.io/ticker-tape-web/)
+[![Static preview](https://img.shields.io/badge/static_preview-open-9a6700?style=flat-square&logo=githubpages&logoColor=white)](https://jeffbai996.github.io/ticker-tape-web/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-Preact-9a6700?style=flat-square&logo=javascript&logoColor=white)](src/)
 
 ![The dashboard: an index strip, a watchlist of large caps with day and 52-week ranges, and pulse and earnings panels](docs/images/hero.jpeg)
 
-The browser holds the live state. A Cloudflare Worker, which is not in this repository, handles Yahoo's cookie and crumb authentication, caches the one-year daily chart at the edge for five minutes, and extracts article text from public English and Chinese publishers under a rate quota. The [live demo](https://jeffbai996.github.io/ticker-tape-web/) uses live prices. Its portfolio, tools, wire and AI chat pages are demos, and AI generation is switched off.
+The [public preview](https://jeffbai996.github.io/ticker-tape-web/) contains seven screenshots. It makes no market data or AI requests. Prices are historical or illustrative.
+
+The full terminal keeps live state in the browser. A separate Cloudflare Worker handles Yahoo authentication, chart caching and article extraction.
 
 ## Screens
 
@@ -24,7 +26,7 @@ The browser holds the live state. A Cloudflare Worker, which is not in this repo
 | Tools (demo) | Desk layout (demo) |
 | :---: | :---: |
 | ![Tools function directory demo](docs/images/tools.png) | ![Multi-pane desk preview](docs/images/tools-desk.png) |
-| A numbered Bloomberg-style function directory with desk filters, mnemonic search (`HP`, `GF`, `YC`, `CORR`, `DESK`), and a security selector. The public demo shows the directory and five interactive sample screens on illustrative data. | Multi-pane layouts following one security (`CHART`, `GF`, `OPT`, `STAT`) beside a docked read-only `ASK` preview. Live feeds, filed-statement graphs, earnings risk, data-integrity checks and standing watches run on the private build. |
+| A numbered Bloomberg-style function directory with desk filters, mnemonic search (`HP`, `GF`, `YC`, `CORR`, `DESK`), and a security selector. The preview shows the directory and a sample desk layout. | Multi-pane layouts following one security (`CHART`, `GF`, `OPT`, `STAT`) beside a docked read-only `ASK` preview. Live feeds, filed-statement graphs, earnings risk, data-integrity checks and standing watches run on the private build. |
 
 ## The command line
 
