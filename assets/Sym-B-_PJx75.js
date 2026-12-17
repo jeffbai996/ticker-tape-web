@@ -1,1 +1,0 @@
-import{i as e}from"./preact.module-CqhhDMNZ.js";import{t}from"./jsxRuntime.module-X1SQ-dKQ.js";import{i as n}from"./venueCodes-Doe4jpJr.js";function r({s:r,base:i}){let a=n(r);return a.venue?t(e,{children:[i??a.base,t(`small`,{class:`sym-venue`,children:a.venue})]}):i??a.base}export{r as t};

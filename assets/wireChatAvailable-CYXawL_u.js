@@ -1,1 +1,0 @@
-import{ht as e}from"./feed-BMSNeuNF.js";function t(){return!!e()}export{t};
