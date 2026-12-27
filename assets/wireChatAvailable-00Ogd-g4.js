@@ -1,0 +1,1 @@
+import{ht as e}from"./feed-ViFUP2dm.js";function t(){return!!e()}export{t};
