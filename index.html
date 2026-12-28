@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
   <meta charset="UTF-8" />
   <meta name="format-detection" content="telephone=no" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -13,73 +13,65 @@
        the tailnet build (--base=/) stops 404ing its own favicon. -->
   <link rel="icon" type="image/png" sizes="64x64" href="/ticker-tape-web/favicon-64.png" />
   <link rel="icon" type="image/svg+xml" href="/ticker-tape-web/favicon.svg" />
-  <!-- Google Fonts load without blocking render: the page paints in the
-       fallback stack and swaps. (A preload of the self-hosted UI face was
-       measured and rejected 2026-08-22 — on a 1.6 Mbps phone link it
-       competed with the bundle and pushed first paint out by ~0.5s.) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:wght@300..700&family=DM+Sans:wght@700&family=Geist+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300..700&family=Plus+Jakarta+Sans:wght@400;500;550;600;700&family=Source+Code+Pro:wght@300..700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;550;600;700&display=swap" rel="stylesheet" /></noscript>
   <script>(function(){try{var r=document.documentElement,z=parseInt(localStorage.getItem('ttw_zoom')||'100',10),s=[25,33,50,67,75,80,90,100,110,125,150,175,200,250,300].indexOf(z)!==-1?z/100:1;if(s!==1){r.style.setProperty('--ttw-zoom',String(s));}r.toggleAttribute('data-zoomed-out',s<1);var w=(window.innerWidth||1200)/s,b=[360,576,640,641,701,768,960,1024,1160,1280,1360,1536,1800];for(var i=0;i<b.length;i++){var a='data-min-'+b[i];if(w>=b[i])r.setAttribute(a,'');else r.removeAttribute(a);}}catch(e){}})()</script>
   <!-- WebKit builds disagree on which text-size-adjust value lets glyphs follow CSS
        zoom (IN-0188): iPadOS 27.2 keeps the zoom only under none, other builds only
        under auto. Measure a nested zoom:2 probe before first paint and move the root
        to none only where auto drops the zoom. -->
   <script>(function(){try{var r=document.documentElement;var follows=function(){var h=document.createElement('div');h.style.cssText='position:absolute;visibility:hidden;left:0;top:0;white-space:nowrap;font:20px/1 sans-serif';var a=document.createElement('span');a.textContent='MMMMMMMMMM';var b=document.createElement('div');b.style.zoom='2';b.appendChild(a.cloneNode(true));h.appendChild(a);h.appendChild(b);r.appendChild(h);var k=b.firstChild.offsetWidth/a.offsetWidth;h.remove();return Math.abs(k-1)<0.1;};if(follows())return;r.style.webkitTextSizeAdjust='none';r.style.textSizeAdjust='none';if(!follows()){r.style.webkitTextSizeAdjust='';r.style.textSizeAdjust='';}}catch(e){}})()</script>
-  <script type="module" crossorigin src="/ticker-tape-web/assets/index-oWqinMs8.js"></script>
+  <script type="module" crossorigin src="/ticker-tape-web/assets/index-DaxQGjpX.js"></script>
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/demoMarket-Dq_yR_Rg.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/preact.module-CqhhDMNZ.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/hooks.module-BQhJMuZ0.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/i18n-D34dkduG.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/publicDemo-CqV7_hYw.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/watchlist-BwSwRU8i.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/route-0xnfsMXY.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/i18n-DiZ7oMST.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/publicDemo-CE-RSi49.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/watchlist-BDP1esAZ.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/route-CwrAmgup.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/alerts-BSOxYBpC.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/rolldown-runtime-DK3Fl9T5.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/extendedFill-CU1awy6n.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/preload-helper-BFTtlbpa.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/feed-ViFUP2dm.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/history-_iNcu5bs.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/feed-D3JOYKjv.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/history-B-F4dGM3.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/fx-tJoGnoLS.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/hooks-BOZDHqSE.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/hooks-ei3mXjmp.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/format-OkrNeYPu.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/jsxRuntime.module-X1SQ-dKQ.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/SessionMark-sn5SqZkf.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/SessionMark-Ds1VF-Nm.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/venueCodes-Doe4jpJr.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/Sym-B-_PJx75.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/railResize-CZbhUFGQ.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/widgets-DSEpX1eV.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/RailPanel-B8Z12WYM.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/widgets-D6UhbnS0.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/RailPanel-E_jY1qKy.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/pulse-PIhFB9ac.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/catalysts-yZJNI5MN.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/catalysts-DRevdNA7.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/marketCountry-42pYGwtx.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/dashboardRows-DW6t7Y-V.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/symbolSearch-fd6zikTp.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/usergroups-BPiryZrM.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/dashboardRows-DYWBmxQQ.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/symbolSearch-0pNxrIAz.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/usergroups-BDzWdSxh.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/Marquee-BFew2fit.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/dashboardLanding-__H1Xt_0.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/dashboardLanding-DkwuSbFY.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/Spark-CyQ8Y58e.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/chatHandoff-Cm3xqnZu.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/wireChatAvailable-00Ogd-g4.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/AskAI-DXY8dXJH.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/wireChatAvailable-Dt0PNBGv.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/AskAI-CywUMH0X.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/earningsTone-DH9ET6Zz.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/chartview-duM-LKx6.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/chartview-oVeFGsLg.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/pageZoom-DiCjSTvC.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/fundamentals-D2xVDl2l.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/useClassifications-BKbw73Rt.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/fundamentals-Bx-Xk7NX.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/useClassifications-WaYSLLGd.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/markets-CSbfbBTC.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/useEarningsDays-CYuYv0CC.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/asiaData-IdB-fcIw.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/useEarningsDays-CT7hSgFm.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/asiaData-DnwnVS0y.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/StatusPill-CWN8A5w0.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/dashboard-CGlzGrNd.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/dashboard-CFasmPAK.js">
   <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/keys-CrIu7biD.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/complete-BOi_ia4i.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/screenDefs-BkTZCYCb.js">
-  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/journal-C80zeakX.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/complete-C58h0Pp5.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/screenDefs-DkY1zidl.js">
+  <link rel="modulepreload" crossorigin href="/ticker-tape-web/assets/journal-Bl3N6d0d.js">
   <link rel="stylesheet" crossorigin href="/ticker-tape-web/assets/RailPanel-DeMLhpqb.css">
   <link rel="stylesheet" crossorigin href="/ticker-tape-web/assets/dashboard-D5c3nSGX.css">
-  <link rel="stylesheet" crossorigin href="/ticker-tape-web/assets/index-DjP0Gm0j.css">
+  <link rel="stylesheet" crossorigin href="/ticker-tape-web/assets/index-J3JAGS02.css">
 </head>
 <body>
   <div id="app"></div>

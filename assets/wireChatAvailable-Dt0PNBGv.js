@@ -1,0 +1,1 @@
+import{ht as e}from"./feed-D3JOYKjv.js";function t(){return!!e()}export{t};
